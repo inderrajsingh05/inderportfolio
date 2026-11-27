@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Creative portfolio featuring graphic design, photography, video editing and visual storytelling." />
+  <title>Creative Portfolio | Design, Visuals & Stories</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #F5F3EE;
+      --surface: #E9E6DF;
+      --text: #242321;
+      --muted: #77736D;
+      --accent: #667C58;
+      --accent-light: #A3B18A;
+      --line: rgba(36,35,33,.14);
+      --font-body: "DM Sans", sans-serif;
+      --font-head: "Manrope", sans-serif;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body { background: var(--bg); color: var(--text); font-family: var(--font-body); line-height: 1.6; }
+    a { color: inherit; text-decoration: none; }
+    img { display: block; width: 100%; }
+    .wrap { width: min(1160px, 88%); margin: auto; }
+    header { display:flex; justify-content:space-between; align-items:center; padding:28px 0; border-bottom:1px solid var(--line); }
+    .logo { font-family:var(--font-head); font-size:17px; font-weight:800; letter-spacing:-.05em; }
+    nav { display:flex; gap:30px; font-size:13px; color:var(--muted); }
+    nav a:hover { color:var(--accent); }
+    .hero { padding:112px 0 80px; }
+    .eyebrow { color:var(--accent); text-transform:uppercase; letter-spacing:.16em; font-size:11px; font-weight:700; margin-bottom:24px; }
+    h1 { font-family:var(--font-head); font-size:clamp(48px, 8vw, 100px); line-height:1.02; letter-spacing:-.075em; font-weight:600; max-width:900px; }
+    h1 span { color:var(--accent); }
+    .hero-bottom { display:flex; justify-content:space-between; align-items:end; gap:40px; margin-top:40px; }
+    .hero-bottom p { color:var(--muted); max-width:440px; font-size:16px; }
+    .scroll-link { font-size:12px; text-transform:uppercase; letter-spacing:.12em; color:var(--accent); white-space:nowrap; }
+    .feature { margin-bottom:110px; border-radius:5px; overflow:hidden; background:var(--surface); }
+    .feature img { height:clamp(280px, 50vw, 620px); object-fit:cover; }
+    section { padding-bottom:110px; }
+    .section-top { display:flex; justify-content:space-between; align-items:end; gap:24px; margin-bottom:34px; }
+    h2 { font-family:var(--font-head); font-size:clamp(32px, 4vw, 52px); letter-spacing:-.06em; font-weight:600; }
+    .section-note { color:var(--muted); font-size:13px; }
+    .filters { display:flex; flex-wrap:wrap; gap:10px; margin-bottom:30px; }
+    .filter { border:1px solid var(--line); background:transparent; color:var(--muted); padding:9px 16px; border-radius:30px; font:inherit; font-size:12px; cursor:pointer; transition:.2s; }
+    .filter:hover, .filter.active { background:var(--accent); border-color:var(--accent); color:#fff; }
+    .grid { display:grid; grid-template-columns:repeat(2,1fr); gap:22px; }
+    .project { cursor:pointer; }
+    .project[hidden] { display:none; }
+    .project-art { aspect-ratio: 4/3; background:var(--surface); overflow:hidden; border-radius:4px; position:relative; display:flex; align-items:center; justify-content:center; }
+    .project-art img { width:100%; height:100%; object-fit:cover; transition:transform .5s; }
+    .project:hover .project-art img { transform:scale(1.03); }
+    .art-olive { background:#667C58; color:#F5F3EE; }
+    .art-blue { background:#668CA2; color:#F5F3EE; }
+    .art-sand { background:#C9B17B; color:#242321; }
+    .art-charcoal { background:#242321; color:#F5F3EE; }
+    .art-sage { background:#A3B18A; color:#242321; }
+    .art-type { font-family:var(--font-head); font-weight:800; font-size:clamp(32px,5vw,65px); line-height:1; letter-spacing:-.07em; text-align:center; padding:25px; }
+    .art-type small { display:block; font-family:var(--font-body); font-size:11px; letter-spacing:.18em; text-transform:uppercase; margin-top:16px; font-weight:500; }
+    .project-info { display:flex; justify-content:space-between; gap:20px; padding:16px 2px; }
+    .project-info h3 { font-size:15px; font-weight:600; }
+    .project-info p { font-size:12px; color:var(--muted); margin-top:3px; }
+    .project-number { font-size:12px; color:var(--muted); }
+    .about { border-top:1px solid var(--line); padding-top:70px; display:grid; grid-template-columns:1fr 1.4fr; gap:70px; }
+    .about-copy { max-width:650px; }
+    .about-copy p { color:var(--muted); margin-bottom:18px; font-size:15px; }
+    .skills { display:flex; flex-wrap:wrap; gap:9px; margin-top:26px; }
+    .skill { background:var(--surface); padding:9px 14px; border-radius:30px; font-size:11px; }
+    .contact { border-top:1px solid var(--line); padding-top:70px; }
+    .contact h2 { max-width:800px; margin-bottom:28px; }
+    .contact-links { display:flex; gap:25px; flex-wrap:wrap; color:var(--accent); font-size:14px; }
+    .contact-links a { border-bottom:1px solid var(--accent-light); padding-bottom:4px; }
+    footer { border-top:1px solid var(--line); padding:25px 0 35px; display:flex; justify-content:space-between; color:var(--muted); font-size:11px; }
+    .reveal { opacity:0; transform:translateY(18px); transition:opacity .7s, transform .7s; }
+    .reveal.visible { opacity:1; transform:translateY(0); }
+    @media (max-width:760px) {
+      .wrap { width:88%; }
+      header { padding:20px 0; }
+      nav { gap:16px; font-size:12px; }
+      .hero { padding:78px 0 55px; }
+      .hero-bottom { flex-direction:column; align-items:start; gap:22px; }
+      .feature { margin-bottom:80px; }
+      .feature img { height:300px; }
+      section { padding-bottom:80px; }
+      .section-top { flex-direction:column; align-items:start; gap:8px; }
+      .grid { grid-template-columns:1fr; gap:18px; }
+      .about { grid-template-columns:1fr; gap:25px; padding-top:45px; }
+      .contact { padding-top:45px; }
+      footer { gap:15px; flex-direction:column; }
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <a class="logo" href="#">PORTFOLIO.</a>
+      <nav>
+        <a href="#work">Work</a>
+        <a href="#about">About</a>
+        <a href="#contact">Contact</a>
+      </nav>
+    </header>
+
+    <main>
+      <section class="hero reveal">
+        <p class="eyebrow">Creative Designer & Visual Storyteller</p>
+        <h1>Making ideas<br>look <span>different.</span></h1>
+        <div class="hero-bottom">
+          <p>I create visuals, capture moments, edit stories and turn ideas into experiences that make people stop and look.</p>
+          <a class="scroll-link" href="#work">↓ Explore selected work</a>
+        </div>
+      </section>
+
+      <div class="feature reveal">
+        <img src="https://images.unsplash.com/photo-1470770841072-f978cf4d019e?auto=format&fit=crop&w=2000&q=85" alt="Atmospheric landscape visual">
+      </div>
+
+      <section id="work" class="reveal">
+        <div class="section-top">
+          <div>
+            <p class="eyebrow">A collection of experiments & projects</p>
+            <h2>Selected works</h2>
+          </div>
+          <p class="section-note">2023 — 2026</p>
+        </div>
+
+        <div class="filters">
+          <button class="filter active" data-filter="all">All works</button>
+          <button class="filter" data-filter="graphic">Graphic design</button>
+          <button class="filter" data-filter="video">Video & thumbnails</button>
+          <button class="filter" data-filter="photo">Photography</button>
+          <button class="filter" data-filter="brand">Branding</button>
+        </div>
+
+        <div class="grid">
+          <article class="project" data-category="graphic">
+            <div class="project-art art-olive"><div class="art-type">FORM<br>FOLLOWS<small>Experimental poster / 01</small></div></div>
+            <div class="project-info"><div><h3>Experimental Poster</h3><p>Graphic design · Typography</p></div><span class="project-number">01</span></div>
+          </article>
+          <article class="project" data-category="video">
+            <div class="project-art art-blue"><div class="art-type">GO<br>BEYOND<small>Visual story / 02</small></div></div>
+            <div class="project-info"><div><h3>Travel Visuals</h3><p>Thumbnail · Visual storytelling</p></div><span class="project-number">02</span></div>
+          </article>
+          <article class="project" data-category="brand">
+            <div class="project-art art-sand"><div class="art-type">N° 04<br>STUDIO<small>Identity exploration / 03</small></div></div>
+            <div class="project-info"><div><h3>Brand Identity Concept</h3><p>Identity · Art direction</p></div><span class="project-number">03</span></div>
+          </article>
+          <article class="project" data-category="photo">
+            <div class="project-art"><img src="https://images.unsplash.com/photo-1472396961693-142e6e269027?auto=format&fit=crop&w=1200&q=85" alt="Nature photography project"></div>
+            <div class="project-info"><div><h3>Wild & Still</h3><p>Photography · Nature</p></div><span class="project-number">04</span></div>
+          </article>
+          <article class="project" data-category="graphic">
+            <div class="project-art art-charcoal"><div class="art-type">LESS,<br>BUT BETTER<small>Visual study / 05</small></div></div>
+            <div class="project-info"><div><h3>Minimal Visual Study</h3><p>Graphic design · Composition</p></div><span class="project-number">05</span></div>
+          </article>
+          <article class="project" data-category="video">
+            <div class="project-art art-sage"><div class="art-type">THE<br>BEYOND BREATH<small>Stories from everywhere / 06</small></div></div>
+            <div class="project-info"><div><h3>The Beyond Breath</h3><p>Content creation · Video editing</p></div><span class="project-number">06</span></div>
+          </article>
+        </div>
+      </section>
+
+      <section id="about" class="about reveal">
+        <div>
+          <p class="eyebrow">A little about me</p>
+          <h2>Curiosity is<br>my creative fuel.</h2>
+        </div>
+        <div class="about-copy">
+          <p>I am someone who finds stories in places, ideas in details and creativity in the ordinary. My journey into design, photography and video has been driven by curiosity and the desire to create something that feels different.</p>
+          <p>From designing graphics and building visual identities to filming journeys and editing stories, I enjoy experimenting with different mediums and bringing ideas to life.</p>
+          <p>I believe good creative work isn't only about how it looks. It's about what it makes you feel.</p>
+          <div class="skills">
+            <span class="skill">Graphic Design</span><span class="skill">Photoshop</span><span class="skill">Video Editing</span><span class="skill">Photography</span><span class="skill">Visual Storytelling</span><span class="skill">Creative Direction</span><span class="skill">Typography</span><span class="skill">Content Creation</span>
+          </div>
+        </div>
+      </section>
+
+      <section id="contact" class="contact reveal">
+        <p class="eyebrow">Have a project in mind?</p>
+        <h2>Let's make something<br><span style="color:var(--accent)">meaningful.</span></h2>
+        <div class="contact-links">
+          <a href="mailto:your-email@example.com">Email me ↗</a>
+          <a href="https://instagram.com/thebeyondbreath" target="_blank" rel="noopener">Instagram ↗</a>
+          <a href="https://youtube.com/@thebeyondbreath" target="_blank" rel="noopener">YouTube ↗</a>
+        </div>
+      </section>
+    </main>
+
+    <footer>
+      <span>Creative Portfolio © 2026</span>
+      <span>Designed with curiosity & a little chaos.</span>
+    </footer>
+  </div>
+  <script>
+    const filterButtons = document.querySelectorAll('.filter');
+    const projects = document.querySelectorAll('.project');
+    filterButtons.forEach(button => {
+      button.addEventListener('click', () => {
+        filterButtons.forEach(b => b.classList.remove('active'));
+        button.classList.add('active');
+        const filter = button.dataset.filter;
+        projects.forEach(project => {
+          project.hidden = filter !== 'all' && project.dataset.category !== filter;
+        });
+      });
+    });
+    const observer = new IntersectionObserver(entries => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('visible');
+          observer.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.12 });
+    document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+  </script>
+</body>
+</html>
